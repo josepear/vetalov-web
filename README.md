@@ -1,15 +1,14 @@
 # VETALOV Carpinteros — web
 
-Sitio web estático de **VETALOV Carpinteros**, carpintería a medida en Canarias.
+Sitio web estático de **VETALOV Carpinteros**, carpintería a medida en Gran Canaria.
 Diseño, fabricación e instalación: armarios, vestidores, cocinas, salones,
 puertas, escaleras y carpintería para hostelería.
 
 **Publicado en:** <https://vetalov.pearandco.es/> (Cloudflare Pages)
 **Copia:** <https://josepear.github.io/vetalov-web/> (GitHub Pages)
 
-> **Aviso:** la versión publicada todavía usa los datos de contacto
-> provisionales (`600 000 000`, `hola@vetalov.com`). Cámbialos en
-> `assets/js/site.js` antes de difundir la web.
+> **Aviso:** los datos de contacto ya son los reales de la web anterior.
+> Quedan pendientes el NIF y la revisión legal del aviso legal.
 
 Sin frameworks ni compilación: HTML, CSS y JavaScript puro. El sitio principal
 se publica en Cloudflare Pages desde este repositorio.
@@ -32,23 +31,34 @@ cliente**. Todo lo marcado con `TODO` está concentrado en un único archivo:
 
 ### `assets/js/site.js`
 
-| Campo | Valor actual (provisional) |
+| Campo | Valor actual |
 | --- | --- |
-| `phone` | `+34600000000` |
-| `phoneDisplay` | `600 000 000` |
-| `whatsapp` | `34600000000` |
-| `email` | `hola@vetalov.com` |
-| `instagram` | `https://www.instagram.com/vetalov/` |
-| `hours` | `Lunes a viernes · 8:00–17:00` |
+| `phone` | `+34679550762` |
+| `phoneDisplay` | `679 550 762` |
+| `whatsapp` | `34679550762` |
+| `email` | `info@vetalov.com` |
+| `instagram` | `https://www.instagram.com/vetalov_carpinteros/` |
+| `facebook` | `https://www.facebook.com/vetalovcarpinteros/` |
+| `linkedin` | `https://www.linkedin.com/company/vetalov-carpinteros/` |
+| `area` | `Gran Canaria` |
+| `address` | `C/ Sao Paulo, 6 · Centro de Emprendedores · 35008 Las Palmas de Gran Canaria` |
 | `url` | `https://vetalov.com` |
 
 Al cambiar estos valores se actualizan automáticamente todos los teléfonos,
-emails, enlaces de WhatsApp, Instagram y la zona de trabajo del sitio.
+emails, enlaces de WhatsApp, redes sociales, la dirección y la zona de trabajo
+del sitio.
+
+### Datos tomados de la web anterior
+
+El HTML guardado en `../web antigua completa/Vetalov carpinteros _ Amamos la
+veta..html` se usó para actualizar teléfono, email, dirección y redes sociales.
+Esa copia solo incluía la portada, el formulario y el pie; las páginas
+«Manifiesto» y «Nuestros trabajos» no estaban guardadas.
 
 ### Otros datos por completar
 
-- **Aviso legal** (`aviso-legal.html`): NIF, domicilio fiscal y revisión legal
-  del texto. Hay una nota interna visible al final.
+- **Aviso legal** (`aviso-legal.html`): NIF y revisión legal del texto. El
+  domicilio ya está actualizado; hay una nota interna visible al final.
 - **Dominio**: los metadatos `og:image` y la línea `Sitemap` de `robots.txt`
   usan rutas relativas / un dominio provisional. Cuando exista dominio final,
   conviene poner URLs absolutas en `og:url` y `og:image`.

@@ -1247,13 +1247,23 @@ body.menu-open .nav-toggle {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  margin-top: 1.3rem;
   font-size: 0.78rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: rgba(244, 240, 232, 0.8);
   border-bottom: 1px solid rgba(244, 240, 232, 0.25);
   padding-bottom: 0.2rem;
+}
+
+.footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.2rem;
+  margin-top: 1.3rem;
+}
+
+.footer-socials .footer-social {
+  margin-top: 0;
 }
 
 .footer-social:hover {
@@ -1881,6 +1891,22 @@ body.lightbox-open {
 .contact-aside .btn {
   width: 100%;
   margin-top: 1.6rem;
+}
+
+.contact-aside__map {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid rgba(244, 240, 232, 0.28);
+  font-size: 0.77rem;
+  letter-spacing: 0.04em;
+  color: #b9b295;
+}
+
+.contact-aside__map:hover {
+  color: var(--cream);
 }
 
 .contact-aside__note {

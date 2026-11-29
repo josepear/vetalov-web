@@ -34,11 +34,14 @@
         );
     }
     if (key === "instagram") href = SITE.instagram;
+    if (key === "facebook") href = SITE.facebook;
+    if (key === "linkedin") href = SITE.linkedin;
+    if (key === "maps") href = SITE.maps;
 
     if (!href) return;
     el.href = href;
 
-    if (key === "whatsapp" || key === "instagram") {
+    if (["whatsapp", "instagram", "facebook", "linkedin", "maps"].includes(key)) {
       el.target = "_blank";
       el.rel = "noopener noreferrer";
     }
