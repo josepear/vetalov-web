@@ -4,7 +4,8 @@ Sitio web estático de **VETALOV Carpinteros**, carpintería a medida en Gran Ca
 Diseño, fabricación e instalación: armarios, vestidores, cocinas, salones,
 puertas, escaleras y carpintería para hostelería.
 
-**Publicado en:** <https://vetalov.pearandco.es/> (Cloudflare Pages)
+**Producción:** <https://vetalov.com> (SSL y validación de Pages pendientes)
+**Staging:** <https://vetalov.pearandco.es> (activo)
 **Copia:** <https://josepear.github.io/vetalov-web/> (GitHub Pages)
 
 > **Aviso:** los datos de contacto ya son los reales de la web anterior.
@@ -12,6 +13,13 @@ puertas, escaleras y carpintería para hostelería.
 
 Sin frameworks ni compilación: HTML, CSS y JavaScript puro. El sitio principal
 se publica en Cloudflare Pages desde este repositorio.
+
+## Documentación
+
+- [Infraestructura y estado](docs/INFRAESTRUCTURA.md): DNS, Cloudflare, IONOS,
+  credenciales locales, diagnóstico y tareas pendientes.
+- [Migración desde IONOS](docs/ionos.md): SFTP, DNS y correo.
+- [Panel de contenidos](docs/cms.md): plan del CMS.
 
 ## Ver el sitio en local
 
@@ -24,10 +32,10 @@ python3 -m http.server 8000
 Abre <http://localhost:8000>. También puedes abrir `index.html` directamente,
 aunque el servidor local reproduce mejor el comportamiento final.
 
-## Antes de publicar: datos pendientes
+## Datos de contacto y pendientes
 
-El diseño y los textos están listos, pero **faltan los datos reales del
-cliente**. Todo lo marcado con `TODO` está concentrado en un único archivo:
+Los datos de contacto son los reales de la web anterior. Se editan en un único
+archivo, `assets/js/site.js`.
 
 ### `assets/js/site.js`
 
@@ -85,6 +93,7 @@ vetalov-web/
 │   └── img/                Logos, iconos y fotos optimizadas
 ├── scripts/build-cloudflare.sh  Copia los archivos públicos a dist/
 ├── docs/
+│   ├── INFRAESTRUCTURA.md  Estado, DNS, Cloudflare, IONOS y pendientes
 │   ├── ionos.md            Pasos para sustituir la web de IONOS
 │   └── cms.md              Plan del panel de contenidos
 ├── .github/workflows/pages.yml  Despliegue espejo en GitHub Pages
