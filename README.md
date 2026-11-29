@@ -76,6 +76,7 @@ vetalov-web/
 ├── proyectos.html          Galería filtrable con lightbox
 ├── contacto.html           Formulario + contacto directo
 ├── aviso-legal.html        Aviso legal y privacidad
+├── proximamente.html       Página de “web en construcción”
 ├── 404.html                Página de error
 ├── assets/
 │   ├── css/styles.css      Todos los estilos
@@ -83,6 +84,9 @@ vetalov-web/
 │   ├── js/main.js          Menú, filtros, lightbox y formulario
 │   └── img/                Logos, iconos y fotos optimizadas
 ├── scripts/build-cloudflare.sh  Copia los archivos públicos a dist/
+├── docs/
+│   ├── ionos.md            Pasos para sustituir la web de IONOS
+│   └── cms.md              Plan del panel de contenidos
 ├── .github/workflows/pages.yml  Despliegue espejo en GitHub Pages
 ├── robots.txt
 └── README.md
@@ -116,6 +120,31 @@ El sitio se publica en **<https://vetalov.pearandco.es/>**, con
 También se publica una copia en **<https://josepear.github.io/vetalov-web/>**
 mediante GitHub Actions. Si no se quiere mantener, basta con desactivar Pages
 en **Settings → Pages** o eliminar `.github/workflows/pages.yml`.
+
+## Página de “web en construcción”
+
+Está en **<https://vetalov.pearandco.es/proximamente.html>** y en
+`proximamente.html`. Incluye el logo, los canales de contacto, los iconos de
+Instagram, Facebook y LinkedIn, el teléfono, WhatsApp, email, dirección y un
+enlace a Google Maps.
+
+La captura de 1440 × 900 está en `../pantallazos/proximamente-1440.png` y la
+versión para compartir en `assets/img/proximamente-preview.jpg`.
+
+Para usarla como portada temporal en IONOS, súbela como `index.html` o
+configura `DirectoryIndex proximamente.html` (ver `docs/ionos.md`).
+
+## Migración desde IONOS
+
+Los pasos completos, con las dos opciones (subir por SFTP o mover el dominio a
+Cloudflare Pages) y las precauciones con el correo, están en
+[`docs/ionos.md`](docs/ionos.md).
+
+## Panel de contenidos
+
+El plan del CMS —modelo de contenido, opciones y fases— está en
+[`docs/cms.md`](docs/cms.md). La recomendación es separar el contenido del
+diseño y conectar Pages CMS o Decap CMS al repositorio.
 
 ## Formulario de contacto
 

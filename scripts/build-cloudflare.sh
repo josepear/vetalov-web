@@ -11,6 +11,7 @@ cp -R \
   contacto.html \
   aviso-legal.html \
   404.html \
+  proximamente.html \
   robots.txt \
   assets \
   dist/
