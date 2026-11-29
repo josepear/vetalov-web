@@ -4,14 +4,15 @@ Sitio web estático de **VETALOV Carpinteros**, carpintería a medida en Canaria
 Diseño, fabricación e instalación: armarios, vestidores, cocinas, salones,
 puertas, escaleras y carpintería para hostelería.
 
-**Publicado en:** <https://josepear.github.io/vetalov-web/>
+**Publicado en:** <https://vetalov.pearandco.es/> (Cloudflare Pages)
+**Copia:** <https://josepear.github.io/vetalov-web/> (GitHub Pages)
 
 > **Aviso:** la versión publicada todavía usa los datos de contacto
 > provisionales (`600 000 000`, `hola@vetalov.com`). Cámbialos en
 > `assets/js/site.js` antes de difundir la web.
 
-Sin frameworks ni compilación: HTML, CSS y JavaScript puro. Se publica
-directamente en GitHub Pages.
+Sin frameworks ni compilación: HTML, CSS y JavaScript puro. El sitio principal
+se publica en Cloudflare Pages desde este repositorio.
 
 ## Ver el sitio en local
 
@@ -71,7 +72,8 @@ vetalov-web/
 │   ├── js/site.js          Datos de contacto editables
 │   ├── js/main.js          Menú, filtros, lightbox y formulario
 │   └── img/                Logos, iconos y fotos optimizadas
-├── .github/workflows/pages.yml
+├── scripts/build-cloudflare.sh  Copia los archivos públicos a dist/
+├── .github/workflows/pages.yml  Despliegue espejo en GitHub Pages
 ├── robots.txt
 └── README.md
 ```
@@ -80,21 +82,30 @@ Las imágenes de proyectos están en dos tamaños: `-800.jpg` para las rejillas 
 `-1600.jpg` para el lightbox. Los originales sin tratar siguen en
 `../VETALOV_C/WEB` y `../fotos Adobe Stock`.
 
-## Publicación en GitHub Pages
+## Despliegue
 
-El sitio está publicado en **<https://josepear.github.io/vetalov-web/>** mediante
-GitHub Actions. Cada push a `main` vuelve a desplegar automáticamente.
+### Cloudflare Pages (principal)
 
-- El repositorio es público y Pages está configurado con origen **GitHub
-  Actions**.
-- Si se conecta un dominio propio (por ejemplo `vetalov.com`), añádelo en
-  **Settings → Pages** y cambia el `<base href="/vetalov-web/">` de
-  `404.html` por `<base href="/">`.
-- Si el repositorio volviera a ser privado sin plan de pago, el workflow se
-  omite para no fallar (condición `if` en `pages.yml`).
+El sitio se publica en **<https://vetalov.pearandco.es/>**, con
+`vetalov-web.pages.dev` como dominio del proyecto.
 
-Para un dominio propio, añade el dominio en **Settings → Pages** y crea el
-registro DNS correspondiente.
+- Proyecto de Cloudflare Pages conectado al repositorio
+  `josepear/vetalov-web`, rama `main`.
+- **Build command:** `sh scripts/build-cloudflare.sh`
+- **Build output directory:** `dist`
+- Cada push a `main` lanza un despliegue automático. El script copia solo los
+  archivos públicos a `dist/` (carpeta ignorada por git).
+- **Dominio:** `vetalov.pearandco.es` es un CNAME proxificado a
+  `vetalov-web.pages.dev`.
+- Para publicar en `vetalov.com`, añádelo en **Pages → Custom domains** y crea
+  los registros DNS cuando el dominio esté en Cloudflare. El 404 detecta solo
+  si el sitio está en la raíz o en una subcarpeta, así que no hay que tocarlo.
+
+### GitHub Pages (copia)
+
+También se publica una copia en **<https://josepear.github.io/vetalov-web/>**
+mediante GitHub Actions. Si no se quiere mantener, basta con desactivar Pages
+en **Settings → Pages** o eliminar `.github/workflows/pages.yml`.
 
 ## Formulario de contacto
 
