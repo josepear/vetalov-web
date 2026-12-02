@@ -1,7 +1,7 @@
 # Infraestructura y estado del proyecto
 
 Documento de referencia para recordar cómo está montado todo y qué falta.
-Última actualización: **29/11/2026**.
+Última actualización: **02/12/2026**.
 
 > El repositorio es público. **Nunca** guardes aquí contraseñas, tokens ni
 > claves. Las credenciales locales viven en `~/.config/vetalov/` con permisos
@@ -12,7 +12,7 @@ Documento de referencia para recordar cómo está montado todo y qué falta.
 | Elemento | Valor |
 | --- | --- |
 | Repo | <https://github.com/josepear/vetalov-web> |
-| Producción | `https://vetalov.com` (SSL/Pages pendientes a fecha de este documento) |
+| Producción | <https://vetalov.com> (activo, SSL Let's Encrypt) |
 | Staging | <https://vetalov.pearandco.es> (funciona) |
 | URL Pages | <https://vetalov-web.pages.dev> (bloqueada en algunas redes, ver abajo) |
 | Espejo GitHub Pages | <https://josepear.github.io/vetalov-web/> |
@@ -49,11 +49,20 @@ flowchart TD
 
 | URL | Qué es | Estado |
 | --- | --- | --- |
-| `https://vetalov.com` | Producción | DNS en Cloudflare; SSL y custom domain de Pages en `pending` |
-| `https://www.vetalov.com` | Producción (www) | Igual, pendiente |
+| `https://vetalov.com` | Producción | Activo · TLS 1.3 · certificado Let's Encrypt |
+| `https://www.vetalov.com` | Producción (www) | Activo · TLS 1.3 · certificado Let's Encrypt |
 | `https://vetalov.pearandco.es` | Staging / revisión | Activo |
 | `https://vetalov-web.pages.dev` | Dominio del proyecto Pages | Activo en Cloudflare; en algunas redes da error por interceptación local |
 | `https://josepear.github.io/vetalov-web/` | Espejo GitHub Pages | Activo |
+
+### Certificado SSL
+
+- **Universal SSL** de Cloudflare con Let's Encrypt, activo desde el
+  02/12/2026.
+- Cubre `vetalov.com` y `*.vetalov.com`.
+- La validación se completó por TXT en `_acme-challenge.vetalov.com`.
+- Los dominios `vetalov.com` y `www.vetalov.com` están **active** en Pages.
+- Renovación automática por Cloudflare; no hay que hacer nada.
 
 ### Nota sobre `pages.dev`
 
@@ -191,12 +200,15 @@ printf 'Q\n' | openssl s_client -connect vetalov.com:443 \
   -servername vetalov.com -brief
 ```
 
-Errores vistos durante la puesta en marcha:
+Errores vistos durante la puesta en marcha (ya resueltos):
 
 - `SSL alert 80 / no peer certificate available`: el servidor no presentaba
   certificado (IONOS).
 - `SSL alert 40 / handshake failure`: Cloudflare aún no tenía certificado
   emitido para el hostname.
+
+Estado actual (02/12/2026): TLS 1.3, certificado `CN=vetalov.com` verificado
+correctamente, y `CN=www.vetalov.com` en el otro hostname.
 
 ### Comprobar Cloudflare por API
 
@@ -215,16 +227,11 @@ for n in ("vetalov.com", "www.vetalov.com"):
 PY
 ```
 
-## Estado pendiente (a 29/11/2026)
+## Estado pendiente (a 02/12/2026)
 
-- [ ] **Terminar la propagación DNS.** `1.1.1.1` ya ve los nameservers de
-      Cloudflare; Google y la caché local aún devolvían los de IONOS.
-- [ ] **Activar SSL y Pages para `vetalov.com`.** Ambos siguen en `pending` y
-      el edge responde `handshake failure`. Revisar en Cloudflare:
-  - SSL/TLS → Overview → modo **Full (strict)**.
-  - SSL/TLS → Edge Certificates → estado de **Universal SSL**.
-  - Si tras 24 h sigue pendiente, borrar y volver a añadir `vetalov.com` y
-    `www.vetalov.com` en **Pages → Custom domains**.
+- [x] **Propagación DNS.** Nameservers de Cloudflare activos y propagados.
+- [x] **SSL y Pages para `vetalov.com`.** Certificado emitido y dominios
+      `active`.
 - [ ] **NIF y revisión legal** del aviso legal (`aviso-legal.html`).
 - [ ] **Borrar la base de datos de WordPress** en IONOS si ya no se usa.
 - [ ] **DKIM:** comprobar si IONOS usa DKIM y añadir el registro.
@@ -251,3 +258,5 @@ PY
 7. Se añadió `vetalov.com` a Cloudflare, se copiaron los registros de correo y
    se cambiaron los nameservers en IONOS.
 8. Queda la emisión del certificado y la validación de los dominios de Pages.
+9. El 02/12/2026 Let's Encrypt validó el certificado por TXT y
+   `vetalov.com`/`www.vetalov.com` pasaron a **active** con TLS 1.3.

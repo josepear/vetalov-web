@@ -4,7 +4,7 @@ Sitio web estático de **VETALOV Carpinteros**, carpintería a medida en Gran Ca
 Diseño, fabricación e instalación: armarios, vestidores, cocinas, salones,
 puertas, escaleras y carpintería para hostelería.
 
-**Producción:** <https://vetalov.com> (SSL y validación de Pages pendientes)
+**Producción:** <https://vetalov.com> (activo, SSL Let's Encrypt)
 **Staging:** <https://vetalov.pearandco.es> (activo)
 **Copia:** <https://josepear.github.io/vetalov-web/> (GitHub Pages)
 
@@ -109,8 +109,9 @@ Las imágenes de proyectos están en dos tamaños: `-800.jpg` para las rejillas 
 
 ### Cloudflare Pages (principal)
 
-El sitio se publica en **<https://vetalov.pearandco.es/>**, con
-`vetalov-web.pages.dev` como dominio del proyecto.
+El sitio principal se publica en **<https://vetalov.com>** (y
+`www.vetalov.com`), con `vetalov-web.pages.dev` como dominio del proyecto y
+`vetalov.pearandco.es` como staging.
 
 - Proyecto de Cloudflare Pages conectado al repositorio
   `josepear/vetalov-web`, rama `main`.
@@ -118,11 +119,11 @@ El sitio se publica en **<https://vetalov.pearandco.es/>**, con
 - **Build output directory:** `dist`
 - Cada push a `main` lanza un despliegue automático. El script copia solo los
   archivos públicos a `dist/` (carpeta ignorada por git).
-- **Dominio:** `vetalov.pearandco.es` es un CNAME proxificado a
+- **Dominio principal:** `vetalov.com` y `www.vetalov.com`, con certificado
+  Universal SSL de Let's Encrypt y TLS 1.3.
+- **Staging:** `vetalov.pearandco.es`, un CNAME proxificado a
   `vetalov-web.pages.dev`.
-- Para publicar en `vetalov.com`, añádelo en **Pages → Custom domains** y crea
-  los registros DNS cuando el dominio esté en Cloudflare. El 404 detecta solo
-  si el sitio está en la raíz o en una subcarpeta, así que no hay que tocarlo.
+- El DNS del dominio está en Cloudflare; el correo sigue en IONOS.
 
 ### GitHub Pages (copia)
 
@@ -132,10 +133,10 @@ en **Settings → Pages** o eliminar `.github/workflows/pages.yml`.
 
 ## Página de “web en construcción”
 
-Está en **<https://vetalov.pearandco.es/proximamente.html>** y en
-`proximamente.html`. Incluye el logo, los canales de contacto, los iconos de
-Instagram, Facebook y LinkedIn, el teléfono, WhatsApp, email, dirección y un
-enlace a Google Maps.
+Está en **<https://vetalov.com/proximamente.html>** (y en
+<https://vetalov.pearandco.es/proximamente.html>) y en `proximamente.html`.
+Incluye el logo, los canales de contacto, los iconos de Instagram, Facebook y
+LinkedIn, el teléfono, WhatsApp, email, dirección y un enlace a Google Maps.
 
 La captura de 1440 × 900 está en `../pantallazos/proximamente-1440.png` y la
 versión para compartir en `assets/img/proximamente-preview.jpg`.
